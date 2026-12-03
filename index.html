@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Happy Journey | Restaurant</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#faf9f6;--dark:#171717;--gold:#d7a94e;--muted:#888}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#222}
+button{font:inherit;cursor:pointer}
+header{
+height:70px;background:#171717;color:white;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 6%;position:sticky;top:0;z-index:20;
+}
+.logo{font-weight:900;letter-spacing:1px;font-size:19px}
+.logo span{color:var(--gold)}
+.logo small{display:block;color:#aaa;font-size:9px;letter-spacing:3px;margin-top:4px}
+.header-right{display:flex;align-items:center;gap:15px}
+.cart-btn{background:var(--gold);border:0;border-radius:30px;padding:11px 17px;font-weight:bold}
+.hero{
+min-height:400px;display:flex;align-items:center;padding:50px 8%;
+color:white;
+background:linear-gradient(90deg,#000d,#0004),
+url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400') center/cover;
+}
+.hero-content{max-width:550px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:bold}
+.hero h1{font-size:clamp(38px,7vw,64px);margin:18px 0;line-height:1.08}
+.hero p{color:#ddd;line-height:1.7}
+.primary{
+display:inline-block;background:var(--gold);color:#171717;
+padding:14px 22px;border:0;border-radius:8px;
+text-decoration:none;font-weight:bold;margin-top:22px;
+}
+.info{
+display:flex;justify-content:center;gap:35px;flex-wrap:wrap;
+background:white;padding:19px;font-size:13px;color:#555;
+}
+section{padding:55px 7%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title span{color:#b7832e;letter-spacing:3px;font-size:11px}
+.section-title h2{font-size:30px;margin-top:9px}
+.section-title p{color:#999;font-size:13px;margin-top:8px}
+.categories{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.cat{
+border:1px solid #ddd;background:white;border-radius:30px;
+padding:10px 19px;font-size:13px;
+}
+.cat.active{background:#171717;color:white;border-color:#171717}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.food{
+background:white;border-radius:15px;overflow:hidden;
+box-shadow:0 5px 24px #0000000b;
+}
+.food img{width:100%;height:190px;object-fit:cover;display:block}
+.food-body{padding:17px}
+.food-body h3{font-size:17px}
+.food-body p{font-size:12px;color:#999;margin:9px 0;line-height:1.5;min-height:35px}
+.food-bottom{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:bold;color:#b47b26;font-size:18px}
+.add{
+background:#171717;color:white;border:0;border-radius:8px;
+padding:10px 16px;font-size:12px;font-weight:bold;
+}
+.add:active{transform:scale(.96)}
+.cart-section{background:#f0eee8}
+.cart-box{max-width:650px;margin:auto;background:white;border-radius:16px;padding:23px}
+.empty{text-align:center;color:#999;padding:30px 5px}
+.cart-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eee}
+.cart-row img{width:62px;height:62px;object-fit:cover;border-radius:9px}
+.cart-detail{flex:1}
+.cart-detail b{font-size:14px}
+.cart-detail small{display:block;color:#999;margin-top:5px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{width:27px;height:27px;border:1px solid #ddd;background:white;border-radius:7px}
+.total-line{display:flex;justify-content:space-between;margin-top:20px;font-size:17px;font-weight:bold}
+.checkout{
+width:100%;border:0;background:#171717;color:white;
+padding:15px;border-radius:9px;margin-top:20px;font-weight:bold;
+}
+.checkout:disabled{opacity:.4;cursor:not-allowed}
+.about{text-align:center;max-width:650px;margin:auto;line-height:1.8;color:#777}
+.contact{text-align:center;background:#171717;color:white}
+.contact p{color:#aaa;margin-top:12px}
+footer{text-align:center;background:#101010;color:#888;padding:24px;font-size:12px;line-height:2}
+.modal-bg{
+display:none;position:fixed;inset:0;background:#0009;
+z-index:50;align-items:center;justify-content:center;padding:15px;
+}
+.modal-bg.show{display:flex}
+.modal{
+background:white;width:100%;max-width:460px;max-height:90vh;
+overflow:auto;border-radius:17px;padding:24px;
+}
+.modal h2{margin-bottom:7px}
+.modal p{font-size:13px;color:#888;line-height:1.5;margin-bottom:17px}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+input,textarea,select{
+width:100%;padding:13px;border:1px solid #ddd;
+border-radius:8px;font:inherit;background:white;
+}
+textarea{resize:vertical;min-height:75px}
+.pay-option{
+border:1px solid #d7a94e;background:#fffaf0;
+padding:14px;border-radius:9px;margin-top:8px;font-size:14px;
+}
+.place{width:100%;background:#171717;color:white;border:0;padding:15px;border-radius:9px;margin-top:18px;font-weight:bold}
+.close{float:right;border:0;background:#eee;border-radius:50%;width:30px;height:30px}
+.success{text-align:center;padding:15px 0}
+.check{font-size:55px;color:#2d9b62}
+.success h2{margin:15px 0}
+.order-no{background:#f6f3ed;padding:15px;border-radius:9px;margin:15px 0;font-weight:bold}
+.demo-label{
+position:fixed;bottom:12px;left:12px;background:#d7a94e;
+color:#171717;padding:8px 12px;border-radius:7px;
+font-size:10px;font-weight:bold;z-index:30;
+}
+@media(max-width:750px){
+.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.food img{height:135px}
+.food-body{padding:12px}
+.food-body h3{font-size:14px}
+.food-body p{font-size:11px}
+.add{padding:9px 11px}
+section{padding:42px 5%}
+.hero{min-height:360px}
+}
+@media(max-width:390px){
+.menu-grid{grid-template-columns:1fr}
+.food img{height:190px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><span>HAPPY</span> JOURNEY
+<small>RESTAURANT</small></div>
+<div class="header-right">
+<button class="cart-btn" onclick="goCart()">🛒 Cart <span id="cartCount">0</span></button>
+</div>
+</header>
+
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">WELCOME TO HAPPY JOURNEY</div>
+<h1>Good Food.<br>Happy Moments.</h1>
+<p>Fresh flavours, delicious meals and memorable dining experiences. Explore our menu and order your favourites.</p>
+<a href="#menu" class="primary">Explore Menu →</a>
+</div>
+</div>
+
+<div class="info">
+<span>🍽️ Freshly Prepared</span>
+<span>🥗 Quality Ingredients</span>
+<span>❤️ Made With Care</span>
+</div>
+
+<section id="menu">
+<div class="section-title">
+<span>OUR MENU</span>
+<h2>Discover Our Food</h2>
+<p>Choose your favourites and add them to your cart.</p>
+</div>
+
+<div class="categories" id="categories">
+<button class="cat active" onclick="filterMenu('All',this)">All</button>
+<button class="cat" onclick="filterMenu('Pizza',this)">Pizza</button>
+<button class="cat" onclick="filterMenu('Burger',this)">Burgers</button>
+<button class="cat" onclick="filterMenu('Indian',this)">Indian</button>
+<button class="cat" onclick="filterMenu('Drinks',this)">Drinks</button>
+<button class="cat" onclick="filterMenu('Dessert',this)">Desserts</button>
+</div>
+<div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section class="cart-section" id="cart">
+<div class="section-title">
+<span>YOUR SELECTION</span>
+<h2>Shopping Cart 🛒</h2>
+<p>Review your selected items before ordering.</p>
+</div>
+<div class="cart-box">
+<div id="cartItems"><div class="empty">Your cart is empty.<br>Explore our menu to add food!</div></div>
+<div class="total-line"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
+<button class="checkout" id="checkout" onclick="openCheckout()" disabled>Proceed to Order →</button>
+</div>
+</section>
+
+<section>
+<div class="section-title">
+<span>ABOUT US</span>
+<h2>A Place For Happy Moments</h2>
+</div>
+<p class="about">Welcome to Happy Journey Restaurant. Enjoy delicious food, great flavours and memorable moments with your friends and family. We look forward to serving you!</p>
+</section>
+
+<section class="contact">
+<div class="section-title">
+<span>VISIT US</span>
+<h2 style="color:white">Happy Journey Restaurant</h2>
+</div>
+<p>Find our restaurant and enjoy your favourite food.</p>
+<a class="primary" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Happy+Journey+Restaurant">📍 Google Maps</a>
+</section>
+
+<footer>
+<b style="color:#d7a94e">HAPPY JOURNEY RESTAURANT</b><br>
+Good Food • Great Memories<br>
+© 2026 Happy Journey
+<br>Unofficial interactive demo • Sample menu and prices
+</footer>
+
+<div class="demo-label">DEMO WEBSITE • SAMPLE ORDERING</div>
+
+<!-- Checkout -->
+<div class="modal-bg" id="checkoutModal">
+<div class="modal">
+<button class="close" onclick="closeCheckout()">✕</button>
+<h2>Complete Your Order</h2>
+<p>Enter your details and confirm your order.</p>
+
+<label>Your Name *</label>
+<input id="customerName" placeholder="Enter your name">
+
+<label>Mobile Number *</label>
+<input id="customerPhone" type="tel" maxlength="10" placeholder="10-digit mobile number">
+
+<label>Order Type</label>
+<select id="orderType">
+<option>Dine In</option>
+<option>Takeaway</option>
+</select>
+
+<label>Table Number (for dine in)</label>
+<input id="tableNo" placeholder="Enter table number (optional)">
+
+<label>Special Instructions / Food Notes</label>
+<textarea id="foodNote" placeholder="Example: Less spicy, no onion, extra cheese..."></textarea>
+
+<label>Payment Method</label>
+<div class="pay-option">
+<strong>💵 Pay at Counter</strong><br>
+<small>Place your order now and pay at the restaurant counter.</small>
+</div>
+
+<div class="total-line">
+<span>Order Total</span><span id="checkoutTotal">₹0</span>
+</div>
+
+<button class="place" onclick="placeOrder()">Confirm Order ✓</button>
+</div>
+</div>
+
+<!-- Confirmation -->
+<div class="modal-bg" id="successModal">
+<div class="modal success">
+<div class="check">✓</div>
+<h2>Order Placed!</h2>
+<p>Your demo order has been recorded on this device.</p>
+<div class="order-no" id="orderNumber">ORDER #HJ0001</div>
+<div id="orderSummary" style="text-align:left;font-size:13px;line-height:1.9"></div>
+<div class="pay-option" style="text-align:left">
+💵 <b>Payment: Pay at Counter</b><br>
+<small>Please pay at the counter when visiting the restaurant.</small>
+</div>
+<button class="place" onclick="finishOrder()">Done</button>
+</div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Classic Burger",category:"Burger",price:149,img:"https://images.unsplash.com/photo-1568901346375-23c9450c58de?w=600",desc:"Juicy burger with fresh vegetables."},
+{id:2,name:"Cheese Pizza",category:"Pizza",price:249,img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600",desc:"Delicious pizza loaded with cheese."},
+{id:3,name:"Margherita Pizza",category:"Pizza",price:199,img:"https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600",desc:"Classic pizza with fresh toppings."},
+{id:4,name:"Veg Thali",category:"Indian",price:179,img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600",desc:"A wholesome Indian meal."},
+{id:5,name:"Paneer Special",category:"Indian",price:219,img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600",desc:"Rich and flavourful paneer curry."},
+{id:6,name:"Cold Coffee",category:"Drinks",price:99,img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600",desc:"Chilled and refreshing coffee."},
+{id:7,name:"Fresh Juice",category:"Drinks",price:79,img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",desc:"Refreshing fruit juice."},
+{id:8,name:"Chocolate Dessert",category:"Dessert",price:129,img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"A sweet treat for your day."},
+{id:9,name:"French Fries",category:"Burger",price:89,img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",desc:"Crispy golden potato fries."}
+];
+
+let cart={};
+
+function renderMenu(category="All"){
+const grid=document.getElementById("menuGrid");
+grid.innerHTML="";
+products.filter(p=>category==="All"||p.category===category).forEach(p=>{
+grid.innerHTML+=`
+<div class="food">
+<img src="${p.img}" alt="${p.name}" loading="lazy">
+<div class="food-body">
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="food-bottom">
+<span class="price">₹${p.price}</span>
+<button class="add" onclick="addToCart(${p.id})">+ Add</button>
+</div>
+</div>
+</div>`;
+});
+}
+
+function filterMenu(category,btn){
+document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+renderMenu(category);
+}
+
+function addToCart(id){
+cart[id]=(cart[id]||0)+1;
+renderCart();
+}
+
+function changeQty(id,change){
+cart[id]=(cart[id]||0)+change;
+if(cart[id]<=0)delete cart[id];
+renderCart();
+}
+
+function getTotal(){
+return products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
+}
+
+function renderCart(){
+let items=products.filter(p=>cart[p.id]);
+document.getElementById("cartCount").textContent=
+Object.values(cart).reduce((a,b)=>a+b,0);
+
+let container=document.getElementById("cartItems");
+if(!items.length){
+container.innerHTML='<div class="empty">Your cart is empty.<br>Explore our menu to add food!</div>';
+}else{
+container.innerHTML=items.map(p=>`
+<div class="cart-row">
+<img src="${p.img}">
+<div class="cart-detail">
+<b>${p.name}</b>
+<small>₹${p.price} × ${cart[p.id]}</small>
+</div>
+<div class="qty">
+<button onclick="changeQty(${p.id},-1)">−</button>
+<b>${cart[p.id]}</b>
+<button onclick="changeQty(${p.id},1)">+</button>
+</div>
+</div>`).join("");
+}
+document.getElementById("cartTotal").textContent="₹"+getTotal();
+document.getElementById("checkoutTotal").textContent="₹"+getTotal();
+document.getElementById("checkout").disabled=!items.length;
+}
+
+function goCart(){
+document.getElementById("cart").scrollIntoView({behavior:"smooth"});
+}
+
+function openCheckout(){
+if(!getTotal())return;
+document.getElementById("checkoutTotal").textContent="₹"+getTotal();
+document.getElementById("checkoutModal").classList.add("show");
+}
+function closeCheckout(){
+document.getElementById("checkoutModal").classList.remove("show");
+}
+
+function placeOrder(){
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const type=document.getElementById("orderType").value;
+const table=document.getElementById("tableNo").value.trim();
+const note=document.getElementById("foodNote").value.trim();
+
+if(!name){alert("Please enter your name.");return}
+if(!/^[6-9]\d{9}$/.test(phone)){alert("Please enter a valid 10-digit mobile number.");return}
+if(type==="Dine In"&&!table){alert("Please enter your table number.");return}
+
+const orderId="HJ"+Date.now().toString().slice(-7);
+const items=products.filter(p=>cart[p.id]);
+const total=getTotal();
+
+document.getElementById("orderNumber").textContent="ORDER #"+orderId;
+document.getElementById("orderSummary").innerHTML=`
+<b>Customer:</b> ${escapeHTML(name)}<br>
+<b>Mobile:</b> ${escapeHTML(phone)}<br>
+<b>Order Type:</b> ${type}<br>
+${type==="Dine In"?"<b>Table:</b> "+escapeHTML(table)+"<br>":""}
+<b>Items:</b><br>
+${items.map(p=>escapeHTML(p.name)+" × "+cart[p.id]+" — ₹"+(p.price*cart[p.id])).join("<br>")}
+<br><b>Total: ₹${total}</b><br>
+<b>Food Note:</b> ${escapeHTML(note||"None")}
+`;
+
+closeCheckout();
+document.getElementById("successModal").classList.add("show");
+}
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function finishOrder(){
+document.getElementById("successModal").classList.remove("show");
+cart={};
+renderCart();
+document.getElementById("customerName").value="";
+document.getElementById("customerPhone").value="";
+document.getElementById("tableNo").value="";
+document.getElementById("foodNote").value="";
+document.getElementById("orderType").value="Dine In";
+document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+
+renderMenu();
+renderCart();
+</script>
+</body>
+</html>
