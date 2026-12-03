@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taste Restaurant</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :body { font-family: Arial, sans-serif; background: #fffaf4; color: #262626; }
+    body { font-family: Arial, sans-serif; background: #fffaf4; color: #262626; }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80") center/cover;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      width: 90%;
+      margin: auto;
+      padding: 22px 0;
+    }
+
+    .logo { font-size: 24px; font-weight: bold; color: #f6b73c; }
+    nav ul { display: flex; list-style: none; gap: 28px; }
+    nav a { color: white; text-decoration: none; font-weight: bold; }
+
+    .hero {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .hero h1 { font-size: clamp(42px, 8vw, 78px); margin-bottom: 16px; }
+    .hero p { max-width: 650px; font-size: clamp(17px, 3vw, 21px); margin: 0 auto 30px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 30px;
+      background: #f6b73c;
+      color: #222;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section { max-width: 1100px; margin: auto; padding: 80px 5%; }
+    h2 { font-size: 38px; text-align: center; margin-bottom: 40px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+    .card img { width: 100%; height: 210px; object-fit: cover; }
+    .card div { padding: 20px; }
+    .price { color: #c98b15; font-weight: bold; margin-top: 10px; }
+
+    footer { background: #1f1f1f; color: white; text-align: center; padding: 28px; }
+
+    @media (max-width: 760px) {
+      nav ul { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 55px 5%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Taste.</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero" id="home">
+      <div>
+        <h1>Delicious Food</h1>
+        <p>Fresh ingredients, unforgettable flavors, and a welcoming atmosphere for every occasion.</p>
+        <a class="btn" href="#menu">Explore Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="menu">
+      <h2>Popular Dishes</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Pizza">
+          <div><h3>Wood-Fired Pizza</h3><p>Fresh tomato, mozzarella and basil.</p><p class="price">₹499</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80" alt="Pasta">
+          <div><h3>Chef's Special Pasta</h3><p>Creamy sauce with herbs and parmesan.</p><p class="price">₹399</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" alt="Healthy bowl">
+          <div><h3>Garden Bowl</h3><p>Seasonal vegetables and house dressing.</p><p class="price">₹349</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">© 2026 Taste Restaurant · Call us: +91 98765 43210</footer>
+</body>
+</html>
